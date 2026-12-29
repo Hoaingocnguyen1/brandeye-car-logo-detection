@@ -1,0 +1,27 @@
+{
+  "experiment": "e01_baseline_seed2",
+  "parent": null,
+  "hypothesis": "Mốc gốc: YOLO11n pretrained COCO, mặc định ultralytics",
+  "model": "yolo11n.pt",
+  "data": "regroup",
+  "changes": "{\"epochs\": 100, \"patience\": 30, \"imgsz\": 640, \"batch\": 16, \"workers\": 4, \"cos_lr\": false, \"plots\": true}",
+  "overrides": "{}",
+  "seed": 2,
+  "epochs_run": 100,
+  "train_minutes": 14.9,
+  "val_precision": 0.8642,
+  "val_recall": 0.7343,
+  "val_map50": 0.846,
+  "val_map50_95": 0.5086,
+  "weights": "/tmp/brandeye/runs/e01_baseline_seed2/weights/best.pt",
+  "finished_at": "2026-12-29T03:24:13",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true
+  }
+}

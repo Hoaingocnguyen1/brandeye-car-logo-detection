@@ -1,0 +1,29 @@
+{
+  "experiment": "e06a_close_mosaic30",
+  "parent": "e01_baseline",
+  "hypothesis": "Mosaic cắt vụn logo lớn; tắt mosaic 30 epoch cuối giúp logo cận cảnh",
+  "model": "yolo11n.pt",
+  "data": "regroup",
+  "changes": "{\"close_mosaic\": 30}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 95,
+  "train_minutes": 21.6,
+  "resumed": true,
+  "val_precision": 0.7343,
+  "val_recall": 0.7845,
+  "val_map50": 0.8079,
+  "val_map50_95": 0.5008,
+  "weights": "/tmp/brandeye/runs/e06a_close_mosaic30/weights/best.pt",
+  "finished_at": "2026-12-29T07:17:10",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "close_mosaic": 30
+  }
+}

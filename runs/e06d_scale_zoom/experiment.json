@@ -1,0 +1,32 @@
+{
+  "experiment": "e06d_scale_zoom",
+  "parent": "e01_baseline",
+  "hypothesis": "Thu/phóng lệch về phóng to cho phân bố kích thước logo khớp valid",
+  "model": "yolo11n.pt",
+  "data": "regroup",
+  "changes": "{\"scale\": [0.7, 1.8]}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 100,
+  "train_minutes": 18.2,
+  "resumed": false,
+  "val_precision": 0.8057,
+  "val_recall": 0.7247,
+  "val_map50": 0.7956,
+  "val_map50_95": 0.4757,
+  "weights": "/tmp/brandeye/runs/e06d_scale_zoom/weights/best.pt",
+  "finished_at": "2026-12-29T08:03:59",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "scale": [
+      0.7,
+      1.8
+    ]
+  }
+}

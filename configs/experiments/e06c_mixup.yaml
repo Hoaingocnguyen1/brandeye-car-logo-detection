@@ -1,0 +1,6 @@
+# Bằng chứng: overfit (train mAP50-95 0.77 vs valid 0.50). MixUp trộn hai ảnh train với trọng
+# số ngẫu nhiên — một cách regularize mạnh, không đổi kích thước box (khác e06a/e06b).
+parent: e01_baseline
+hypothesis: "MixUp regularize, giảm overfit khi dữ liệu ít (~30 ảnh / hãng)"
+train:
+  mixup: 0.15

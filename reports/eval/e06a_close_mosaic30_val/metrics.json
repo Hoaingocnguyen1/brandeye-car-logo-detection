@@ -1,0 +1,10 @@
+{
+  "experiment": "e06a_close_mosaic30",
+  "split": "val",
+  "weights": "/tmp/brandeye/runs/e06a_close_mosaic30/weights/best.pt",
+  "data": "/tmp/brandeye/data/processed/regroup/dataset.yaml",
+  "precision": 0.7376,
+  "recall": 0.7886,
+  "map50": 0.8122,
+  "map50_95": 0.4998
+}

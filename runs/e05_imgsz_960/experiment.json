@@ -1,0 +1,28 @@
+{
+  "experiment": "e05_imgsz_960",
+  "parent": "e01_baseline",
+  "hypothesis": "Ảnh vào 960 giúp logo nhỏ (xem nhóm 'small' trong data audit)",
+  "model": "yolo11n.pt",
+  "data": "regroup",
+  "changes": "{\"imgsz\": 960, \"batch\": 8}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 78,
+  "train_minutes": 36.7,
+  "resumed": true,
+  "val_precision": 0.7735,
+  "val_recall": 0.7278,
+  "val_map50": 0.8069,
+  "val_map50_95": 0.4837,
+  "weights": "/tmp/brandeye/runs/e05_imgsz_960/weights/best.pt",
+  "finished_at": "2026-12-29T07:32:15",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 960,
+    "batch": 8,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true
+  }
+}

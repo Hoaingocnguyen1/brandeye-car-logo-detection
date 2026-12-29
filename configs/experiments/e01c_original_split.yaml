@@ -1,0 +1,7 @@
+# Nhánh phụ để thấy tác hại của rò rỉ dữ liệu: train/đánh giá trên split GỐC của Roboflow
+# (có ~80 cặp ảnh trùng giữa train và valid/test). Dự kiến mAP "đẹp" hơn e01 dù mô hình như
+# nhau -> con số đó bị thổi phồng. Hai bên đánh giá trên hai tập valid khác nhau nên chỉ dùng
+# để minh hoạ, không build tiếp từ nhánh này.
+parent: e01_baseline
+hypothesis: "Split gốc có ảnh trùng train-valid làm mAP bị thổi phồng bao nhiêu"
+data: original

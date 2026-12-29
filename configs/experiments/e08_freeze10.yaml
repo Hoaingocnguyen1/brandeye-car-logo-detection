@@ -1,0 +1,8 @@
+# Giảm overfit bằng cách giữ đặc trưng học từ COCO: đóng băng 10 lớp đầu (backbone, trừ khối
+# C2PSA số 10) và chỉ train phần còn lại. e01 cho train mAP50-95 0.77 vs valid 0.50, và augment
+# mạnh hơn (vòng augment 1) chỉ làm tụt train chứ không tăng valid.
+parent: e01_baseline
+hypothesis: "Overfit 1.010 ảnh: đóng băng backbone giữ đặc trưng COCO, valid tăng dù train giảm"
+model: yolo11n.pt
+train:
+  freeze: 10

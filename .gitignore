@@ -1,0 +1,33 @@
+# Dữ liệu tải về và dữ liệu đã xử lý: không đưa vào git (80 MB, tải lại bằng scripts/download_data.py)
+data/*
+!data/README.md
+
+# Kết quả huấn luyện của ultralytics: chỉ giữ chỉ số + best.pt để teammate đánh giá / phân tích
+# lại mà không phải train lại. Bỏ last.pt (chỉ dùng để train tiếp) và ảnh batch (sinh lại được).
+*.pt
+*.onnx
+runs/**
+!runs/*/
+!runs/*/experiment.json
+!runs/*/results.csv
+!runs/*/args.yaml
+!runs/*/results.svg
+!runs/*/weights/
+!runs/*/weights/best.pt
+
+# Python
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+
+# Bí mật (token Kaggle, HF): mọi biến thể .env, trừ file mẫu chỉ có tên biến
+.env
+.env*
+!.env.example
+
+# Kết quả tải từ Kaggle / HF Hub (nhập bằng scripts/kaggle_manual.py import)
+*.zip

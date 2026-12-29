@@ -1,0 +1,5 @@
+# So kiến trúc mới cùng cỡ: YOLO26 bỏ NMS (end-to-end), cải thiện vật thể nhỏ.
+# Cùng cha với e03 để so ngang hàng YOLO11s vs YOLO26s.
+parent: e01_baseline
+hypothesis: "Kiến trúc YOLO26 vs YOLO11 ở cùng cỡ s"
+model: yolo26s.pt

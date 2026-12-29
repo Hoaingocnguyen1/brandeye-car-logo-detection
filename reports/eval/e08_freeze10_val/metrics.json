@@ -1,0 +1,10 @@
+{
+  "experiment": "e08_freeze10",
+  "split": "val",
+  "weights": "/tmp/brandeye/runs/e08_freeze10/weights/best.pt",
+  "data": "/tmp/brandeye/data/processed/regroup/dataset.yaml",
+  "precision": 0.8215,
+  "recall": 0.6883,
+  "map50": 0.8042,
+  "map50_95": 0.478
+}

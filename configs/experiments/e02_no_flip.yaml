@@ -1,0 +1,6 @@
+# Logo có chữ/hình bất đối xứng (BMW, Ford, Kia...). Lật ngang tạo ra logo không tồn tại,
+# mô hình phải học cả bản "gương", lãng phí năng lực và có thể lẫn giữa các hãng.
+parent: e01_baseline
+hypothesis: "Tắt lật ngang (fliplr) vì logo bất đối xứng"
+train:
+  fliplr: 0.0

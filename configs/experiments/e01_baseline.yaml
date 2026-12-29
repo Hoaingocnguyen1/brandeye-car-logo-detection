@@ -1,0 +1,12 @@
+# Mốc gốc: YOLO11n pretrained COCO, tham số mặc định của ultralytics (kể cả augmentation).
+# Mọi thí nghiệm sau đổi MỘT thứ so với cha của nó.
+hypothesis: "Mốc gốc: YOLO11n pretrained COCO, mặc định ultralytics"
+model: yolo11n.pt
+train:
+  epochs: 100
+  patience: 30        # dừng sớm nếu 30 epoch liền mAP valid không tăng
+  imgsz: 640          # ảnh gốc đã là 640x640
+  batch: 16
+  workers: 4
+  cos_lr: false
+  plots: true

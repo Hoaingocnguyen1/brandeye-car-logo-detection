@@ -1,0 +1,6 @@
+# Tăng sức chứa mô hình (n: 2,6M tham số -> s: 9,4M). Cha là e01 vì vòng augment không có bản
+# thắng và e02 bị hạ (cặp nhầm hãng không phải logo đối xứng gương). Ở chỗ logo bị sót gần như
+# không có dự đoán nào >= 0.1: mô hình không "thấy" logo, nghi do thiếu sức chứa.
+parent: e01_baseline
+hypothesis: "Mô hình lớn hơn (n -> s) có tăng mAP không, hay dữ liệu ít nên overfit"
+model: yolo11s.pt

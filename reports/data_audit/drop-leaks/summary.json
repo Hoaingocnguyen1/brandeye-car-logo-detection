@@ -1,0 +1,49 @@
+{
+  "images_per_split": {
+    "train": 1059,
+    "valid": 214,
+    "test": 131
+  },
+  "boxes_per_split": {
+    "train": 1081,
+    "valid": 232,
+    "test": 138
+  },
+  "boxes_per_image": {
+    "0": 43,
+    "1": 1301,
+    "2": 36,
+    "3": 20,
+    "4": 2,
+    "5": 2
+  },
+  "issues_by_kind": {
+    "background": 43,
+    "degenerate_box": 1
+  },
+  "near_duplicate_pairs": 166,
+  "cross_split_pairs": 81,
+  "duplicate_groups": 108,
+  "box_size_counts": {
+    "medium": 638,
+    "small": 630,
+    "large": 183
+  },
+  "dropped_images": 63,
+  "classes_missing_after": {
+    "valid": [
+      "mazda",
+      "porsche"
+    ],
+    "test": [
+      "chery",
+      "mazda"
+    ]
+  },
+  "split_mode": "drop-leaks",
+  "processed_images_per_split": {
+    "train": 1059,
+    "valid": 182,
+    "test": 100
+  }
+}

@@ -1,0 +1,5 @@
+# Giữ xuống dòng LF cho mọi file text, để Windows và Linux (Kaggle) ra cùng nội dung.
+* text=auto eol=lf
+*.pt binary
+*.jpg binary
+*.png binary

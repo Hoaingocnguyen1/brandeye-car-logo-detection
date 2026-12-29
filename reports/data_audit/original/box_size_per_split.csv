@@ -1,0 +1,4 @@
+split,large,medium,small
+train,138,497,446
+valid,35,88,109
+test,10,53,75

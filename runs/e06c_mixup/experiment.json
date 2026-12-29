@@ -1,0 +1,29 @@
+{
+  "experiment": "e06c_mixup",
+  "parent": "e01_baseline",
+  "hypothesis": "MixUp regularize, giảm overfit khi dữ liệu ít (~30 ảnh / hãng)",
+  "model": "yolo11n.pt",
+  "data": "regroup",
+  "changes": "{\"mixup\": 0.15}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 78,
+  "train_minutes": 19.9,
+  "resumed": false,
+  "val_precision": 0.7834,
+  "val_recall": 0.7428,
+  "val_map50": 0.8098,
+  "val_map50_95": 0.4851,
+  "weights": "/tmp/brandeye/runs/e06c_mixup/weights/best.pt",
+  "finished_at": "2026-12-29T07:52:41",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "mixup": 0.15
+  }
+}

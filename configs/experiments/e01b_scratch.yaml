@@ -1,0 +1,7 @@
+# Nhánh phụ để hiểu vai trò transfer learning: cùng kiến trúc nhưng khởi tạo ngẫu nhiên.
+# Dự kiến kém xa e01 vì chỉ có ~1.000 ảnh train cho 33 lớp. Không build tiếp từ nhánh này.
+parent: e01_baseline
+hypothesis: "Train từ đầu (không pretrained) để đo lợi ích của transfer learning"
+model: yolo11n.yaml
+train:
+  pretrained: false

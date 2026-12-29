@@ -1,0 +1,7 @@
+# Sau khi chốt kiến trúc + dữ liệu + augmentation: train lâu hơn với cosine LR.
+parent: e01_baseline  # đổi thành bản thắng sau vòng augment
+hypothesis: "Train dài hơn (200 epoch, cosine LR) khi đường mAP valid chưa bão hoà"
+train:
+  epochs: 200
+  patience: 50
+  cos_lr: true

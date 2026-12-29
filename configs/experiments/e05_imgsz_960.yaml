@@ -1,0 +1,8 @@
+# Logo thường nhỏ trong ảnh xe. Phóng ảnh lên 960 giúp đặc trưng của box nhỏ không bị mất ở
+# stride 32 của backbone. Ảnh gốc đã bị kéo về 640 nên không thêm chi tiết thật, chỉ thêm
+# độ phân giải cho feature map. Cha = e01 (đổi một thứ); ghép với augment thắng sau.
+parent: e01_baseline
+hypothesis: "Ảnh vào 960 giúp logo nhỏ (xem nhóm 'small' trong data audit)"
+train:
+  imgsz: 960
+  batch: 8

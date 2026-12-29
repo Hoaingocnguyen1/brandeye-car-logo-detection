@@ -1,0 +1,31 @@
+{
+  "experiment": "e06b_geometric",
+  "parent": "e01_baseline",
+  "hypothesis": "Thêm đa dạng góc nhìn (xoay, nghiêng, phối cảnh) giảm overfit",
+  "model": "yolo11n.pt",
+  "data": "regroup",
+  "changes": "{\"degrees\": 10.0, \"shear\": 2.0, \"perspective\": 0.0005}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 100,
+  "train_minutes": 27.2,
+  "resumed": false,
+  "val_precision": 0.7553,
+  "val_recall": 0.7376,
+  "val_map50": 0.8091,
+  "val_map50_95": 0.4744,
+  "weights": "/tmp/brandeye/runs/e06b_geometric/weights/best.pt",
+  "finished_at": "2026-12-29T07:44:52",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "degrees": 10.0,
+    "shear": 2.0,
+    "perspective": 0.0005
+  }
+}

@@ -1,0 +1,8 @@
+# Bằng chứng (notebooks/04_augmentation.ipynb): scale mặc định 0.5 (thu/phóng 0.5–1.5×) cộng
+# mosaic đẩy phân bố box train lệch về logo NHỎ (56% nhỏ, valid 39%). Thu/phóng lệch về phía
+# phóng to 0.7–1.8× đưa tỉ lệ nhỏ/vừa/lớn về gần valid (40/44/16%) — "resize to lên" ngay trong
+# augment, không tốn thêm tính toán như tăng imgsz.
+parent: e01_baseline
+hypothesis: "Thu/phóng lệch về phóng to cho phân bố kích thước logo khớp valid"
+train:
+  scale: [0.7, 1.8]

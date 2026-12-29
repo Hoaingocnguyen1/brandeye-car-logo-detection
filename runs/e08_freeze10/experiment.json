@@ -1,0 +1,30 @@
+{
+  "experiment": "e08_freeze10",
+  "parent": "e01_baseline",
+  "hypothesis": "Overfit 1.010 ảnh: đóng băng backbone giữ đặc trưng COCO, valid tăng dù train giảm",
+  "model": "yolo11n.pt",
+  "data": "regroup",
+  "changes": "{\"freeze\": 10, \"model\": \"yolo11n.pt\"}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 100,
+  "train_minutes": 17.9,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.8221,
+  "val_recall": 0.6881,
+  "val_map50": 0.8045,
+  "val_map50_95": 0.4781,
+  "weights": "/tmp/brandeye/runs/e08_freeze10/weights/best.pt",
+  "finished_at": "2026-12-29T09:04:26",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "freeze": 10
+  }
+}

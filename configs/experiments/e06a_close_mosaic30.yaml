@@ -1,0 +1,8 @@
+# Bằng chứng (notebooks/04_augmentation.ipynb): với mosaic, chỉ ~3% box train là logo LỚN còn
+# nguyên (valid có ~15% logo lớn, gần như đều nguyên), ~1/4 box bị cắt ở mép ảnh. Tắt mosaic thì
+# tỉ lệ logo lớn còn nguyên lên ~11%. e01 kém nhất ở logo cận cảnh (64% tìm đúng, logo vừa 85%).
+# Tắt mosaic ở 30 epoch cuối (mặc định 10) để model học logo cận cảnh nguyên vẹn lâu hơn.
+parent: e01_baseline
+hypothesis: "Mosaic cắt vụn logo lớn; tắt mosaic 30 epoch cuối giúp logo cận cảnh"
+train:
+  close_mosaic: 30

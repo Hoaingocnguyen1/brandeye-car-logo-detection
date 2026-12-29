@@ -1,0 +1,30 @@
+[project]
+name = "brandeye"
+version = "0.1.0"
+description = "Phát hiện logo hãng xe (33 lớp) trên brand-eye-dataset bằng YOLO"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+preview = true
+extend-exclude = ["*.ipynb", "runs", "data"]
+
+[tool.ruff.lint]
+select = ["E", "W", "N", "I"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 99
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E402"]
+"scripts/**" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

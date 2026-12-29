@@ -1,0 +1,10 @@
+{
+  "experiment": "e05_imgsz_960",
+  "split": "val",
+  "weights": "/tmp/brandeye/runs/e05_imgsz_960/weights/best.pt",
+  "data": "/tmp/brandeye/data/processed/regroup/dataset.yaml",
+  "precision": 0.7822,
+  "recall": 0.7336,
+  "map50": 0.815,
+  "map50_95": 0.4836
+}

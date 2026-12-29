@@ -1,0 +1,9 @@
+# Bằng chứng (notebooks/03_analyze_e01.ipynb): overfit rõ — train mAP50-95 0.77 vs valid 0.50,
+# loss box valid đi ngang từ epoch 1. Logo được chụp ở nhiều góc (xe chạy, xe đỗ xiên, biển
+# hiệu), nhưng augment mặc định không xoay / nghiêng / phối cảnh. Một "ý" = đa dạng góc nhìn.
+parent: e01_baseline
+hypothesis: "Thêm đa dạng góc nhìn (xoay, nghiêng, phối cảnh) giảm overfit"
+train:
+  degrees: 10.0       # xoay ±10°: logo trên xe nghiêng, ảnh chụp lệch
+  shear: 2.0          # nghiêng ±2°
+  perspective: 0.0005 # chụp xiên nhẹ (khoảng gợi ý của ultralytics 0–0.001)
