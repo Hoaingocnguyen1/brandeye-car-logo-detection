@@ -274,16 +274,37 @@ python scripts/compare_runs.py
 """
 
 
+def parse_job_specs(specs: list[str], default_seeds: list[int]) -> list[tuple[str, int]]:
+    """Đổi `["e03_yolo11s:1,2", "e04_yolo26s"]` thành danh sách job (thí nghiệm, seed).
+
+    Thí nghiệm có `:<seed>,<seed>` thì dùng các seed đó; không có thì dùng `default_seeds`
+    (`--seeds`). Nhờ vậy một notebook chạy được, ví dụ, seed 1-2 của e03 cùng seed 0 của e04.
+
+    Raises:
+        SystemExit: Seed không phải số nguyên.
+    """
+    jobs = []
+    for spec in specs:
+        name, _, seed_text = spec.partition(":")
+        try:
+            seeds = [int(x) for x in seed_text.split(",")] if seed_text else default_seeds
+        except ValueError:
+            raise SystemExit(f"Seed không hợp lệ trong '{spec}': dùng dạng e03_yolo11s:1,2")
+        jobs += [(name, seed) for seed in seeds]
+    return jobs
+
+
 def cmd_notebook(args: argparse.Namespace) -> None:
     """Tạo build/kaggle/manual/<tên>.ipynb chạy mọi (thí nghiệm, seed) để tải lên kaggle.com."""
     import ultralytics  # chỉ để lấy số phiên bản, ghim cùng bản trên Kaggle
 
-    experiments = [load_experiment(name) for name in args.experiments]
+    jobs = parse_job_specs(args.experiments, args.seeds)
+    names = list(dict.fromkeys(name for name, _ in jobs))  # giữ thứ tự, bỏ trùng
+    experiments = [load_experiment(name) for name in names]
     # Cả notebook dùng chung MỘT lần chia dữ liệu (ô 2), nên mọi thí nghiệm phải cùng split.
     split_modes = {exp.data for exp in experiments}
     if len(split_modes) > 1:
         raise SystemExit(f"Các thí nghiệm dùng split khác nhau {split_modes}: tạo notebook riêng.")
-    jobs = [(exp.name, seed) for exp in experiments for seed in args.seeds]
     hypotheses = {exp.name: exp.hypothesis for exp in experiments}
     table_rows = [
         f"| {i} | `{name}` | {seed} | {hypotheses[name]} |"
@@ -381,8 +402,14 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("notebook", help="Tạo notebook để tải lên kaggle.com")
-    p.add_argument("experiments", nargs="+", help="Một hoặc nhiều thí nghiệm (cùng split)")
-    p.add_argument("--seeds", type=int, nargs="+", default=[0], help="Seed cho MỖI thí nghiệm")
+    p.add_argument(
+        "experiments",
+        nargs="+",
+        help="Một hoặc nhiều thí nghiệm (cùng split); seed riêng: e03_yolo11s:1,2",
+    )
+    p.add_argument(
+        "--seeds", type=int, nargs="+", default=[0], help="Seed khi không ghi seed riêng"
+    )
     p.add_argument("--name", default=None, help="Tên file notebook (mặc định ghép tên thí nghiệm)")
     p.add_argument("--sync-every", type=int, default=5, help="Đẩy checkpoint lên HF mỗi N epoch")
     p.add_argument(

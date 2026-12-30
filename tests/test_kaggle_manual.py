@@ -13,10 +13,18 @@ Chạy:
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from kaggle_manual import DATA_CELL, EVAL_CELL, SETUP_CELL, TRAIN_CELL  # noqa: E402
+from kaggle_manual import (  # noqa: E402
+    DATA_CELL,
+    EVAL_CELL,
+    SETUP_CELL,
+    TRAIN_CELL,
+    parse_job_specs,
+)
 
 FMT = {
     "jobs": [("e01_baseline", 0), ("e06b_geometric", 0)],
@@ -79,3 +87,13 @@ def test_tien_do_khong_sap_khi_results_csv_chua_co_hoac_ghi_do(tmp_path):
     run_dir.mkdir(parents=True)
     (run_dir / "results.csv").write_text(RESULTS_HEADER + "\n1,30,1.5,3.0", encoding="utf-8")
     assert epoch_status("e01_baseline", log) == "đang khởi động"
+
+
+def test_seed_rieng_cho_tung_thi_nghiem():
+    jobs = parse_job_specs(["e03_yolo11s:1,2", "e04_yolo26s"], default_seeds=[0])
+    assert jobs == [("e03_yolo11s", 1), ("e03_yolo11s", 2), ("e04_yolo26s", 0)]
+
+
+def test_seed_sai_dinh_dang_thi_bao_loi():
+    with pytest.raises(SystemExit):
+        parse_job_specs(["e03_yolo11s:x"], default_seeds=[0])
