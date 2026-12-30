@@ -90,6 +90,7 @@ Những gì đã học được qua 13 bậc thí nghiệm:
   1,8×), YOLO26s, cosine LR 200 epoch.
 - **Điểm yếu còn lại:** logo nhỏ (< 32 px) chỉ tìm đúng ~68% trên test, trong khi logo vừa
   ~88%; test có 50% logo nhỏ nên thấp hơn valid ~0.05.
+  Các hướng có thể thử tiếp: [docs/huong_xu_ly_logo_nho.md](docs/huong_xu_ly_logo_nho.md).
 
 Nhật ký từng bậc kèm bằng chứng: [docs/experiment_plan.md](docs/experiment_plan.md) (§5, §6).
 Bảng mọi run: [reports/results.md](reports/results.md).

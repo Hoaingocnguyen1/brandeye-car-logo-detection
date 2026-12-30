@@ -60,6 +60,9 @@ Ba kết luận chính:
 - **Không tiếp tục chỉnh dựa trên tập test** — test đã dùng để báo cáo, chỉnh tiếp là mất khách
   quan. Muốn cải thiện thêm thì so trên valid như trước và chỉ chấm test lại cho bản chốt mới.
 
+**Muốn cải thiện tiếp:** logo nhỏ là điểm yếu lớn nhất (70% số box bị sót trên test). Các
+hướng có thể thử, kèm bằng chứng và cách đo: [huong_xu_ly_logo_nho.md](huong_xu_ly_logo_nho.md).
+
 **Bản trọng số dùng:** `runs/e11_s_mixup30/weights/best.pt` (valid 0.548, test 0.491). Trong git
 chỉ giữ `best.pt` của mô hình cuối, các bản dùng để chấm test (e01, e03, e11 × 3 seed) và các run
 cũ; trọng số của run bị loại sau này không đưa lên (tái tạo được bằng config + seed).
