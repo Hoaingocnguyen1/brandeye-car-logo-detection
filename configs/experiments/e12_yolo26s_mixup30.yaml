@@ -1,0 +1,6 @@
+# Bằng chứng: e04_yolo26s (không mixup) ngang e03 nhưng có đường cong ổn định nhất (trung bình
+# ep 41–78 = 0.499), chưa bão hoà ở ep 100 và ít nhầm hãng nhất (3%). Chưa từng thử cùng mixup.
+# Cha là mốc mới e11b (YOLO11s + mixup 0.3, không dừng sớm); chỉ đổi kiến trúc.
+parent: e11b_s_mixup30_nostop
+hypothesis: "YOLO26s hưởng lợi từ mixup như YOLO11s, và vượt mốc e11 (0.533)"
+model: yolo26s.pt

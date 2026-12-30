@@ -1,0 +1,9 @@
+# Bằng chứng: e03 (3 seed) đạt đỉnh sớm ở ep 28 / 45 / 63 rồi mAP valid tụt ~0.02 về cuối: s đã
+# overfit. Trên n, mixup (e06c) thu hẹp khoảng train–valid nhất (0.26 -> 0.18) và ít nhầm hãng
+# nhất (3%), nhưng n thiếu sức chứa nên valid không tăng. s có sức chứa hơn nên thử lại.
+# Không thử lại xoay/nghiêng (e06b) hay thu/phóng (e06d): cả hai làm hỏng logo nhỏ, do dữ liệu
+# (~43% box < 32 px) chứ không do cỡ mô hình.
+parent: e03_yolo11s
+hypothesis: "Mixup chữa overfit khi mô hình đủ sức chứa (s): valid tăng, đường cong không tụt về cuối"
+train:
+  mixup: 0.15

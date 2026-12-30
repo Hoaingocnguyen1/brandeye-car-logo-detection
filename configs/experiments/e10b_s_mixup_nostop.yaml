@@ -1,0 +1,6 @@
+# Giống hệt e10 nhưng không dừng sớm (patience 100 >= epochs). Chạy lại seed 1, 2 (bản cũ bị
+# patience 30 dừng ở ep 74 / 68); seed 0 của e10 chạy đủ 100 epoch nên dùng lại được.
+parent: e10_s_mixup
+hypothesis: "Dừng sớm là lý do e10 seed 1, 2 thấp: không dừng sớm thì tăng về cuối như seed 0"
+train:
+  patience: 100

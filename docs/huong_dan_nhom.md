@@ -4,7 +4,7 @@ Tài liệu này dành cho người mới clone repo: hiện đã chạy những
 chạy một thí nghiệm trên GPU Kaggle rồi đưa kết quả về repo. Chi tiết kỹ thuật về Kaggle nằm ở
 [kaggle.md](kaggle.md), kế hoạch và nhật ký thí nghiệm ở [experiment_plan.md](experiment_plan.md).
 
-## 1. Đã chạy những gì (cập nhật 2026-12-29)
+## 1. Đã chạy những gì (cập nhật 2026-12-30)
 
 Bài toán: phát hiện logo của 33 hãng xe (vị trí và tên hãng) bằng YOLO, trên 1.404 ảnh. Dữ liệu
 được chia lại theo nhóm ảnh gần trùng (`regroup`) gồm 1.010 / 197 / 197 ảnh, để ảnh gần giống
@@ -14,28 +14,55 @@ Cách làm: bắt đầu từ một mốc gốc, mỗi bước chỉ đổi **m�
 chạy 3 seed và mAP50-95 của nó lệch chuẩn 0,010 giữa các seed, nên một thí nghiệm 1 seed phải
 **hơn trung bình của cha ít nhất 0,02** mới được coi là tốt hơn thật.
 
-Mọi thí nghiệm dưới đây có cha là e01. Chỉ số là mAP50-95 trên tập valid.
+Chỉ số là mAP50-95 trên tập valid; "±" là lệch chuẩn giữa 3 seed.
 
-| Thí nghiệm | Đổi gì so với e01 | mAP50-95 | Δ | Kết luận |
-|---|---|---:|---:|---|
-| `e01_baseline` (3 seed) | YOLO11n, tham số mặc định | 0.502 ± 0.010 | – | Mốc gốc. Overfit (train 0.77, valid 0.50) và bỏ sót 17% logo |
-| `e05_imgsz_960` | Ảnh vào 960 | 0.484 | −0.018 | Không giúp logo nhỏ, chậm gấp 1,8 lần |
-| `e06a_close_mosaic30` | Tắt mosaic ở 30 epoch cuối | 0.501 | −0.001 | Hoà |
-| `e06b_geometric` | Xoay, nghiêng, phối cảnh | 0.474 | −0.027 | Kém hơn |
-| `e06c_mixup` | Thêm mixup 0.15 | 0.485 | −0.017 | Không giữ |
-| `e06d_scale_zoom` | Phóng to nhiều hơn | 0.476 | −0.026 | Kém hơn, logo nhỏ tụt |
-| `e08_freeze10` | Đóng băng 10 lớp backbone | 0.478 | −0.024 | Kém hơn, logo nhỏ tụt còn 50% |
-| **`e03_yolo11s`** | YOLO11s thay cho n | **0.515** | +0.013 | **Hứa hẹn nhất**: bỏ sót 12% (mốc 16–18%), logo nhỏ tìm đúng 76% (mốc 68–74%). Cần thêm seed để xác nhận |
+**Vòng 1: trên YOLO11n (cha e01)**
 
-Hai kết luận chính:
-- **Augment mặc định của ultralytics đã đủ.** Tăng augment chỉ làm điểm train giảm, valid không
-  tăng theo.
-- **Nút thắt là sức chứa của mô hình.** Tăng sức chứa (n → s) thì tốt lên, giảm sức chứa
-  (đóng băng backbone) thì kém đi.
+| Thí nghiệm | Đổi gì | mAP50-95 | Kết luận |
+|---|---|---:|---|
+| `e01_baseline` (3 seed) | YOLO11n, tham số mặc định | 0.502 ± 0.010 | Mốc gốc. Overfit (train 0.77, valid 0.50), bỏ sót 17% logo |
+| `e05_imgsz_960` | Ảnh vào 960 | 0.484 | Không giúp logo nhỏ, chậm 1,8 lần |
+| `e06a_close_mosaic30` | Tắt mosaic ở 30 epoch cuối | 0.501 | Hoà |
+| `e06b_geometric` | Xoay, nghiêng, phối cảnh | 0.474 | Kém hơn |
+| `e06c_mixup` | Mixup 0.15 | 0.485 | Không giữ (n thiếu sức chứa) |
+| `e06d_scale_zoom` | Phóng to nhiều hơn | 0.476 | Kém hơn, logo nhỏ tụt |
+| `e08_freeze10` | Đóng băng 10 lớp backbone | 0.478 | Kém hơn, logo nhỏ tụt còn 50% |
+| **`e03_yolo11s`** (3 seed) | YOLO11s thay cho n | **0.513 ± 0.005** | Nhận làm cha mới: bỏ sót 13%, logo nhỏ đúng 77% |
+| `e04_yolo26s` | YOLO26s | 0.508 | Ngang e03, chậm hơn |
 
-**Việc tiếp theo:** chạy `e03_yolo11s` thêm seed 1 và 2 để xác nhận, và chạy `e04_yolo26s` (kiến
-trúc mới, cùng cỡ s). Nếu bản s được xác nhận, bước sau là thử bản m và lịch learning rate cosine
-(`e07`).
+**Vòng 2: trên YOLO11s (cha e03, rồi e11)**
+
+| Thí nghiệm | Đổi gì | mAP50-95 | Kết luận |
+|---|---|---:|---|
+| `e07_longer_cos` | 200 epoch, cosine LR | 0.502 | Dừng sớm khi LR còn cao: loại |
+| `e09_yolo11m` | YOLO11m | 0.516 | Ngang s, chậm 1,8 lần: loại |
+| `e10_s_mixup` (3 seed) | Mixup 0.15 | 0.524 ± 0.016 | Tốt hơn e03, thua e11 ở cả 3 seed |
+| **`e11_s_mixup30`** (3 seed) | **Mixup 0.3, `patience` 100** | **0.533 ± 0.014** | **Mô hình cuối.** Seed thấp nhất vẫn hơn seed tốt nhất của e03 |
+| `e12_yolo26s_mixup30` | YOLO26s + mixup 0.3 | 0.526 | Thua e11 cùng seed (0.548) |
+| `e13_s_mixup50` | Mixup 0.5 | 0.511 | Quá mạnh: mixup 0.3 là tốt nhất |
+
+3 seed của e11 gồm `e11_s_mixup30` (seed 0) và `e11b_s_mixup30_nostop_seed1/2`. Bản `b` chỉ khác
+là không dừng sớm; seed 0 vốn chạy đủ 100 epoch nên kết quả như nhau (train trên Kaggle tất định:
+chạy lại cùng seed ra đúng cùng con số).
+
+**Kết quả trên tập test** (chấm một lần, sau khi đã chốt bằng valid; trung bình 3 seed):
+
+| Mô hình | mAP50-95 test | mAP50 test |
+|---|---:|---:|
+| e01 YOLO11n | 0.455 ± 0.006 | 0.753 |
+| e03 YOLO11s | 0.461 ± 0.016 | 0.750 |
+| **e11 YOLO11s + mixup 0.3** | **0.479 ± 0.015** | **0.790** |
+
+Ba kết luận chính:
+- **Augment chỉ có ích khi mô hình đủ sức chứa.** Mixup không giúp YOLO11n nhưng là phần tăng
+  chính của YOLO11s. Riêng n → s chỉ +0.006 trên test.
+- **Mỗi bước phải xác nhận bằng 3 seed.** e10 seed 0 đạt 0.541 nhưng trung bình 3 seed chỉ 0.524.
+- **Không tiếp tục chỉnh dựa trên tập test** — test đã dùng để báo cáo, chỉnh tiếp là mất khách
+  quan. Muốn cải thiện thêm thì so trên valid như trước và chỉ chấm test lại cho bản chốt mới.
+
+**Bản trọng số dùng:** `runs/e11_s_mixup30/weights/best.pt` (valid 0.548, test 0.491). Trong git
+chỉ giữ `best.pt` của mô hình cuối, các bản dùng để chấm test (e01, e03, e11 × 3 seed) và các run
+cũ; trọng số của run bị loại sau này không đưa lên (tái tạo được bằng config + seed).
 
 Bảng đầy đủ nằm ở [reports/results.md](../reports/results.md); chạy `python scripts/compare_runs.py`
 để tạo lại. Phân tích lỗi của e01 (bỏ sót, sai hãng, theo kích thước logo) nằm ở
@@ -84,8 +111,9 @@ trên Windows và trên Kaggle (Linux). Khi nhập kết quả, script tự ki�
    # -> build/kaggle/manual/brandeye_e03_seeds.ipynb
    ```
 
-   Lệnh nhận nhiều thí nghiệm một lúc (`notebook e03_yolo11s e04_yolo26s --seeds 0`), miễn là cùng
-   một cách chia split. `--seeds` áp dụng cho **mọi** thí nghiệm trong lệnh.
+   Lệnh nhận nhiều thí nghiệm một lúc, miễn là chúng cùng một cách chia split. `--seeds` áp dụng
+   cho các thí nghiệm không ghi seed riêng. Muốn mỗi thí nghiệm một bộ seed khác nhau thì ghi
+   `tên:seed,seed`, ví dụ `notebook e03_yolo11s:1,2 e04_yolo26s:0 --name s_confirm`.
 
 2. **Đưa lên Kaggle:** kaggle.com → **Create → New Notebook** → **File → Import Notebook** → chọn
    file `.ipynb` vừa tạo.
@@ -158,10 +186,12 @@ train:
 - **Phân công trước để hai người không chạy cùng một cặp (thí nghiệm, seed):** tên run trùng
   nhau sẽ đè lên nhau.
 - **Git chỉ giữ phần nhỏ của mỗi run:** `experiment.json`, `results.csv`, `args.yaml`,
-  `results.svg` và `weights/best.pt` (5 MB cho bản n, 19 MB cho bản s). Như vậy đủ để phân tích và
+  `results.svg` và `weights/best.pt` (5 MB cho bản n, 19 MB cho bản s) — `best.pt` chỉ cho bản chốt
+  và các bản dùng để so trên test; run bị loại thêm dòng vào `.gitignore`. Như vậy đủ để phân tích và
   đánh giá lại mà không phải train lại. `last.pt` và ảnh batch không vào git; nếu cần thì lấy trong
   file zip hoặc trên repo Hub của người đã chạy.
 - **Không commit `.env`** hay bất kỳ file nào chứa token. Mọi biến thể `.env*`, trừ `.env.example`,
   đều đã bị `.gitignore` chặn.
-- Chỉ đụng tới tập **test** một lần, ở cuối, cho bản chốt:
+- Tập **test** đã chấm một lần (2026-12-30) cho e01, e03, e11. Chỉ chấm lại khi có bản chốt mới
+  (đã thắng trên valid với 3 seed):
   `python scripts/evaluate.py <bản_chốt> --split test`.

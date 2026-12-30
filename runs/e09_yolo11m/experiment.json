@@ -1,0 +1,29 @@
+{
+  "experiment": "e09_yolo11m",
+  "parent": "e03_yolo11s",
+  "hypothesis": "Mô hình lớn hơn nữa (s -> m) còn tăng mAP, hay 1.010 ảnh đã là trần",
+  "model": "yolo11m.pt",
+  "data": "regroup",
+  "changes": "{\"model\": \"yolo11m.pt\"}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 75,
+  "train_minutes": 43.5,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.8357,
+  "val_recall": 0.774,
+  "val_map50": 0.8427,
+  "val_map50_95": 0.5155,
+  "weights": "/tmp/brandeye/runs/e09_yolo11m/weights/best.pt",
+  "finished_at": "2026-12-29T17:21:25",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true
+  }
+}

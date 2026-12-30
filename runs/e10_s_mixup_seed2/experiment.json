@@ -1,0 +1,30 @@
+{
+  "experiment": "e10_s_mixup_seed2",
+  "parent": "e03_yolo11s",
+  "hypothesis": "Mixup chữa overfit khi mô hình đủ sức chứa (s): valid tăng, đường cong không tụt về cuối",
+  "model": "yolo11s.pt",
+  "data": "regroup",
+  "changes": "{\"mixup\": 0.15}",
+  "overrides": "{}",
+  "seed": 2,
+  "epochs_run": 68,
+  "train_minutes": 19.5,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.8394,
+  "val_recall": 0.8009,
+  "val_map50": 0.8528,
+  "val_map50_95": 0.5138,
+  "weights": "/tmp/brandeye/runs/e10_s_mixup_seed2/weights/best.pt",
+  "finished_at": "2026-12-30T02:34:46",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "mixup": 0.15
+  }
+}

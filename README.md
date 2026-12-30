@@ -62,14 +62,46 @@ scripts/               download, prepare, train, evaluate, compare_runs, kaggle_
 notebooks/             01_eda (chạy ở máy), 02_train_colab (chạy trên GPU)
 docs/                  xử lý dữ liệu, kế hoạch thí nghiệm, chạy trên Kaggle
 reports/               data_audit/, results.csv, eval/ (sinh ra khi chạy)
-runs/                  chỉ giữ chỉ số + weights/best.pt của mỗi run
+runs/                  chỉ số của mọi run; weights/best.pt của mô hình cuối, các mốc và run cũ
 data/, build/          không nằm trong git
 tests/                 unit test các phần thuần
 ```
 
-## Kết quả (2026-12-29)
+## Kết quả (2026-12-30)
 
-mAP50-95 trên valid. Mốc gốc e01 (YOLO11n, 3 seed) đạt **0.502 ± 0.010**. Vòng augment
-(e05, e06a–d) và đóng băng backbone (e08) không vượt mốc. **e03_yolo11s đạt 0.515**: bỏ sót ít
-hơn, logo nhỏ tốt hơn, nhưng mới có 1 seed nên đang chờ xác nhận. Bảng đầy đủ và việc tiếp theo:
-[docs/huong_dan_nhom.md](docs/huong_dan_nhom.md), [reports/results.md](reports/results.md).
+**Mô hình cuối: YOLO11s + mixup 0.3, không dừng sớm** (`e11_s_mixup30`, trọng số
+`runs/e11_s_mixup30/weights/best.pt`). Chọn bằng valid; tập test chỉ chấm **một lần** sau khi
+chốt. Mỗi dòng là trung bình 3 seed:
+
+| Mô hình | mAP50-95 valid | mAP50-95 test | mAP50 test | Bỏ sót (test) |
+|---|---:|---:|---:|---:|
+| e01 YOLO11n, mặc định (mốc gốc) | 0.502 ± 0.010 | 0.455 ± 0.006 | 0.753 | 21% |
+| e03 YOLO11s | 0.513 ± 0.005 | 0.461 ± 0.016 | 0.750 | 17% |
+| **e11 YOLO11s + mixup 0.3** | **0.533 ± 0.014** | **0.479 ± 0.015** | **0.790** | **17%** |
+
+Bản trọng số dùng (seed 0) đạt test mAP50-95 0.491, mAP50 0.814.
+
+Những gì đã học được qua 13 bậc thí nghiệm:
+- **Augment chỉ có ích khi mô hình đủ sức chứa.** Trên YOLO11n mọi augment thêm đều không giúp,
+  kể cả mixup. Trên YOLO11s, mixup cho phần tăng chính. Riêng n → s chỉ +0.006 trên test.
+- **Mixup 0.3 là tốt nhất** (0.15 < 0.3 > 0.5). Với mixup, `patience` 30 có lúc dừng train
+  trước pha learning rate thấp, nên mô hình cuối dùng `patience: 100`.
+- **Không giúp:** ảnh 960, xoay/nghiêng, phóng to, đóng băng backbone, YOLO11m (ngang s, chậm
+  1,8×), YOLO26s, cosine LR 200 epoch.
+- **Điểm yếu còn lại:** logo nhỏ (< 32 px) chỉ tìm đúng ~68% trên test, trong khi logo vừa
+  ~88%; test có 50% logo nhỏ nên thấp hơn valid ~0.05.
+
+Nhật ký từng bậc kèm bằng chứng: [docs/experiment_plan.md](docs/experiment_plan.md) (§5, §6).
+Bảng mọi run: [reports/results.md](reports/results.md).
+
+### Dùng mô hình
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("runs/e11_s_mixup30/weights/best.pt")
+results = model.predict("anh_xe.jpg", conf=0.25)
+results[0].show()  # hoặc results[0].boxes: toạ độ, hãng, độ tin cậy
+```
+
+Chấm lại trên test: `python scripts/evaluate.py e11_s_mixup30 --split test`.

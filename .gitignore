@@ -14,6 +14,14 @@ runs/**
 !runs/*/results.svg
 !runs/*/weights/
 !runs/*/weights/best.pt
+# Run bị loại từ vòng 2 (2026-12-30): không đưa best.pt lên để repo nhẹ (~215 MB); chỉ số vẫn
+# giữ, và train lại ra đúng kết quả vì train tất định theo seed.
+runs/e04_*/weights/best.pt
+runs/e07_*/weights/best.pt
+runs/e09_*/weights/best.pt
+runs/e10*/weights/best.pt
+runs/e12_*/weights/best.pt
+runs/e13_*/weights/best.pt
 
 # Python
 __pycache__/

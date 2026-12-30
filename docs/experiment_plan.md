@@ -37,8 +37,29 @@ chênh lệch so với cha và kết luận (giữ / bỏ / trong nhiễu).
 | 6b | `e06b_geometric` | e01 | `degrees 10, shear 2, perspective 0.0005` | Overfit, thiếu đa dạng góc chụp | Khoảng cách train–valid hẹp lại |
 | 6c | `e06c_mixup` | e01 | `mixup: 0.15` | Overfit, ~30 ảnh / hãng | Khoảng cách train–valid hẹp lại |
 | 6d | `e06d_scale_zoom` | e01 | `scale: [0.7, 1.8]` | Augment mặc định lệch về logo nhỏ (56% vs valid 39%) | Logo vừa/lớn tốt lên |
-| 7 | `e07_longer_cos` | bản thắng* | 200 epoch, cosine LR | mAP valid gần phẳng ở epoch 100 → để cuối | Tăng nhẹ |
+| 7 | `e07_longer_cos` | e03 | 200 epoch, patience 50, cosine LR | e03 đạt đỉnh sớm (ep 28–63) rồi tụt; e04 chưa bão hoà ở ep 100 | Giữ được đỉnh, ≥ 0.533 |
 | 8 | `e08_freeze10` | e01 | `freeze: 10` (đóng băng backbone) | Overfit: augment mạnh chỉ làm tụt train, valid không tăng (vòng augment 1) | Train giảm, valid ≥ 0.52 |
+| 9 | `e09_yolo11m` | e03 | s → m (9,4M → 20M tham số) | n → s đã tăng 0.502 → 0.513, bỏ sót giảm | ≥ 0.533, hoặc chạm trần dữ liệu |
+| 10 | `e10_s_mixup` | e03 | `mixup: 0.15` | s overfit (đỉnh sớm rồi tụt); trên n mixup thu hẹp khoảng train–valid nhất nhưng n thiếu sức chứa | Đường cong không tụt về cuối, ≥ 0.533 |
+| 11 | `e11_s_mixup30` | e10 | `mixup: 0.3` | e10 thắng (+0.028), đường cong vẫn lên ở ep 100 | ≥ trung bình e10 + 0.02 thì dùng 0.3 |
+| 11b | `e11b_s_mixup30_nostop` | e11 | `patience: 100` (không dừng sớm) | e10 seed 1, 2 bị dừng sớm trước pha LR thấp | Trung bình 3 seed (seed 0 của e11 + seed 1, 2) ≥ 0.533 thì e11 thành mốc mới |
+| 10b | `e10b_s_mixup_nostop` | e10 | `patience: 100` | Kiểm giả thuyết dừng sớm; so 0.15 với 0.3 công bằng | Seed 1, 2 tăng về cuối như seed 0 |
+| 12 | `e12_yolo26s_mixup30` | e11b | YOLO11s → YOLO26s | e04 có đường cong ổn định nhất, chưa bão hoà, ít nhầm hãng; chưa thử cùng mixup | ≥ 0.553 (mốc e11 + 0.02) |
+| 13 | `e13_s_mixup50` | e11b | `mixup: 0.5` | Mixup 0.3 hơn 0.15 ở cả 3 seed: chưa chắc đã chạm đỉnh | ≥ 0.553; so cùng seed 0 với e11 (0.548) |
+
+Vòng final_tune (2026-12-30): `python scripts/kaggle_manual.py notebook e12_yolo26s_mixup30
+e13_s_mixup50 --seeds 0 --name final_tune`. Không job nào đạt thì chốt e11 và chấm tập test.
+
+Vòng nostop_confirm (2026-12-30): `python scripts/kaggle_manual.py notebook
+e11b_s_mixup30_nostop:1,2 e10b_s_mixup_nostop:1,2 --name nostop_confirm`. Seed 0 của e10 và e11
+chưa từng bị dừng sớm nên dùng lại cho bộ 3 seed.
+
+Vòng mixup_confirm (2026-12-30): `python scripts/kaggle_manual.py notebook e10_s_mixup:1,2
+e11_s_mixup30:0 --name mixup_confirm`. Nhận e10 làm mốc mới nếu trung bình 3 seed ≥ 0.533.
+
+Vòng s_round2 (2026-12-29): `python scripts/kaggle_manual.py notebook e07_longer_cos e09_yolo11m
+e10_s_mixup --seeds 0 --name s_round2`. Không thử lại e06b/e06d trên s: cả hai làm hỏng logo nhỏ
+do dữ liệu (~43% box < 32 px), không do cỡ mô hình.
 
 Vòng augment (2026-12-29): e05 + e06a–d chạy chung một notebook Kaggle
 (`python scripts/kaggle_manual.py notebook e05_imgsz_960 e06a_close_mosaic30 e06b_geometric
@@ -109,3 +130,36 @@ Sau mỗi bậc, ghi vào bảng dưới (số liệu lấy từ `reports/result
 | Kết luận vòng augment | | | Không thay đổi nào vượt +0.02; augment mặc định đã phù hợp, nút thắt không nằm ở augment | Giữ augment mặc định; sang e03_yolo11s (cha = e01) |
 | e03_yolo11s | 0.515 | +0.013 | Chưa đủ +0.02 nhưng mọi chỉ số phụ cùng chiều: đường cong ep 41–78 = 0.487 (trên cả 3 seed 0.457–0.481), bỏ sót 12% (mốc 16–18%), logo nhỏ tìm đúng 76% (mốc 68–74%), mAP75 0.542. Đỉnh sớm ở ep 45 rồi tụt, dừng sớm ep 75 | Xác nhận bằng seed 1, 2 trước khi nhận |
 | e08_freeze10 | 0.478 | −0.024 | Train cũng giảm (0.74); logo nhỏ tụt còn 50%, bỏ sót 26%: đặc trưng COCO đóng băng không hợp logo nhỏ. Giả thuyết overfit-do-ghi-đè bị bác | Loại |
+| e03_yolo11s (3 seed) | 0.513 ± 0.005 | +0.012 | Seed 0/1/2 = 0.515 / 0.517 / 0.507, cả 3 trên trung bình mốc, dao động nhỏ hơn mốc một nửa. Trung bình 3 seed: bỏ sót 13% (mốc 17%), logo nhỏ đúng 77% (mốc 70%), mAP75 0.544 (mốc 0.505). Đỉnh sớm (ep 28 / 45 / 63) | Nhận yolo11s làm cha mới |
+| e04_yolo26s | 0.508 | −0.006 so với e03 | Ngang e03 (trong nhiễu). Đường cong ổn định nhất: trung bình ep 41–78 = 0.499 (e03: 0.477–0.489), 5 epoch cuối 0.504, chưa dừng sớm ở ep 100. Sai hãng chỉ 3%; chậm hơn ~30% (31 phút) | Không thay e03; ghi nhận chưa bão hoà |
+| e07_longer_cos | 0.502 | −0.011 | Đỉnh ở ep 37 rồi dừng sớm ep 87 (patience 50): cosine trải trên 200 epoch nên tới ep 87 LR vẫn cao, chưa kịp hạ. Bỏ sót 18%, logo lớn 55% | Loại (không phải phép thử công bằng cho cosine ở 100 epoch) |
+| e09_yolo11m | 0.516 | +0.003 | Ngang e03: sức chứa đã bão hoà ở s. Logo vừa tốt lên (91%) nhưng logo lớn 55%; chậm 1,8× (43,5 phút) | Loại |
+| e10_s_mixup | 0.541 | **+0.028** | Vượt ngưỡng 0.533, cao hơn seed tốt nhất của e03 (0.517). Không dừng sớm, đỉnh ở ep 79, trung bình ep 41–78 = 0.503 (cao nhất từ trước tới giờ), 5 epoch cuối 0.513. Bỏ sót 10% (e03: 13%), logo nhỏ 79%, mAP75 0.556. Train 0.795: khoảng train–valid không hẹp lại; mixup có tác dụng vì làm chậm overfit để mô hình học được lâu hơn | Giữ; xác nhận bằng seed 1, 2 |
+| e10_s_mixup (3 seed) | 0.522 ± 0.017 | +0.008 so với e03 | Seed 0/1/2 = 0.541 / 0.510 / 0.514, dưới ngưỡng 0.533. Nhưng seed 1, 2 bị dừng sớm ở ep 74 / 68 (patience 30), trước pha LR thấp. Tới ep 58 cả 3 seed ngang nhau (0.519 / 0.515 / 0.514); seed 0 tăng thêm +0.024 chỉ sau ep 58. Phép so bị lẫn với dừng sớm | Chưa kết luận; chạy lại seed 1, 2 không dừng sớm |
+| e11_s_mixup30 | 0.548 | +0.007 so với e10 cùng seed 0 | Cao nhất từ trước tới nay. Không dừng sớm, đỉnh ep 81, 5 epoch cuối 0.530. Sai hãng 2,5% (thấp nhất), logo vừa 91%, logo lớn 72%, mAP50 0.891. Tới ep 58 đã đạt 0.536 (e10 seed 0: 0.519) | Ứng viên mốc mới; cần seed 1, 2 không dừng sớm |
+| e10 không dừng sớm (3 seed) | 0.524 ± 0.016 | +0.011 so với e03 | Seed 1 ra lại đúng 0.5102 (đỉnh ep 44, train tất định), không tăng về cuối; seed 2 tăng 0.514 → 0.522 ở ep 77. Giả thuyết dừng sớm chỉ đúng một phần (+0.003 trên trung bình); seed 0 = 0.541 phần lớn do may | Không giữ riêng; thua e11 ở cả 3 seed |
+| **e11 mixup 0.3 không dừng sớm (3 seed)** | **0.533 ± 0.014** | **+0.020** | Seed 0/1/2 = 0.548 / 0.519 / 0.531: seed thấp nhất vẫn cao hơn seed tốt nhất của e03 (0.517). Cùng seed luôn hơn e10 (+0.007 / +0.009 / +0.009). Trung bình 3 seed so với e03: logo vừa 92% (86%), sai hãng 4% (6%), mAP75 0.568 (0.544), mAP50 0.874 (0.848); logo nhỏ không đổi (76% vs 77%), logo lớn 67% (66%) | **Nhận làm mốc mới**: mixup 0.3 + patience 100 (`e11b_s_mixup30_nostop`) |
+| e12_yolo26s_mixup30 | 0.526 | −0.022 so với e11 cùng seed 0 | Mixup cũng giúp YOLO26s (e04 0.508 → 0.526), đường cong ep 41–78 cao nhất (0.509), nhưng thua YOLO11s + mixup ở cùng seed; chậm hơn (33,5 phút) | Không thay |
+| e13_s_mixup50 | 0.511 | −0.037 so với e11 cùng seed 0 | Mixup 0.5 quá mạnh: đỉnh ep 60, đường cong 0.491. Mixup 0.3 là điểm tối ưu (0.15 < 0.3 > 0.5) | Loại |
+| **Chốt** | | | Không job nào vượt mốc e11 + 0.02 | **Mô hình cuối: e11 (YOLO11s + mixup 0.3, patience 100)**; trọng số dùng: `runs/e11_s_mixup30/weights/best.pt` (valid cao nhất 0.548) |
+
+## 6. Kết quả trên tập test (chấm một lần, 2026-12-30)
+
+Tập test (197 ảnh, 200 box) chỉ dùng một lần sau khi đã chốt mô hình bằng valid. Báo trung bình 3 seed
+để không chọn seed may trên test. Số liệu: `reports/analysis/test_metrics.csv`,
+`test_per_class.csv`, phân tích lỗi `reports/analysis/*_test/`.
+
+| Mô hình | mAP50-95 test | mAP50 test | mAP75 test | Bỏ sót | Logo nhỏ đúng | mAP50-95 valid |
+|---|---:|---:|---:|---:|---:|---:|
+| e01 YOLO11n (mốc gốc) | 0.455 ± 0.006 | 0.753 | 0.474 | 21% | 63% | 0.502 ± 0.010 |
+| e03 YOLO11s | 0.461 ± 0.016 | 0.750 | 0.485 | 17% | 65% | 0.513 ± 0.005 |
+| **e11 YOLO11s + mixup 0.3** | **0.479 ± 0.015** | **0.790** | **0.497** | **17%** | **68%** | **0.533 ± 0.014** |
+
+- Thứ tự e01 < e03 < e11 giữ nguyên trên test. e11 hơn e01 +0.024 (valid: +0.031).
+- Tăng n → s một mình chỉ +0.006 trên test (trong nhiễu); phần tăng chính đến từ mixup khi mô hình
+  đủ sức chứa.
+- Test thấp hơn valid ~0.05: test có 50% logo nhỏ (valid 39%) — loại khó nhất — và valid đã được
+  dùng để chọn epoch, chọn cấu hình nên lạc quan hơn.
+- Hãng yếu trên test: landrover (1 box), mazda, tesla, mitsubishi (≤ 5 box/hãng nên số theo hãng
+  rất nhiễu).
+- Trọng số e11 seed 0 (bản dùng): test 0.491, mAP50 0.814.

@@ -1,0 +1,30 @@
+{
+  "experiment": "e10b_s_mixup_nostop_seed1",
+  "parent": "e10_s_mixup",
+  "hypothesis": "Dừng sớm là lý do e10 seed 1, 2 thấp: không dừng sớm thì tăng về cuối như seed 0",
+  "model": "yolo11s.pt",
+  "data": "regroup",
+  "changes": "{\"patience\": 100}",
+  "overrides": "{}",
+  "seed": 1,
+  "epochs_run": 100,
+  "train_minutes": 26.7,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.864,
+  "val_recall": 0.7366,
+  "val_map50": 0.8373,
+  "val_map50_95": 0.5102,
+  "weights": "/tmp/brandeye/runs/e10b_s_mixup_nostop_seed1/weights/best.pt",
+  "finished_at": "2026-12-30T04:42:57",
+  "train_args": {
+    "epochs": 100,
+    "patience": 100,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "mixup": 0.15
+  }
+}

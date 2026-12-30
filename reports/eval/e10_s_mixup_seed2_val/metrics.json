@@ -1,0 +1,10 @@
+{
+  "experiment": "e10_s_mixup_seed2",
+  "split": "val",
+  "weights": "/tmp/brandeye/runs/e10_s_mixup_seed2/weights/best.pt",
+  "data": "/tmp/brandeye/data/processed/regroup/dataset.yaml",
+  "precision": 0.8341,
+  "recall": 0.8014,
+  "map50": 0.8515,
+  "map50_95": 0.5147
+}

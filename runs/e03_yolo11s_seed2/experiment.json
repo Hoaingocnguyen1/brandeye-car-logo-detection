@@ -1,0 +1,29 @@
+{
+  "experiment": "e03_yolo11s_seed2",
+  "parent": "e01_baseline",
+  "hypothesis": "Mô hình lớn hơn (n -> s) có tăng mAP không, hay dữ liệu ít nên overfit",
+  "model": "yolo11s.pt",
+  "data": "regroup",
+  "changes": "{\"model\": \"yolo11s.pt\"}",
+  "overrides": "{}",
+  "seed": 2,
+  "epochs_run": 93,
+  "train_minutes": 25.8,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.9102,
+  "val_recall": 0.7671,
+  "val_map50": 0.8656,
+  "val_map50_95": 0.5071,
+  "weights": "/tmp/brandeye/runs/e03_yolo11s_seed2/weights/best.pt",
+  "finished_at": "2026-12-29T11:35:03",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true
+  }
+}

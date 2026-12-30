@@ -1,0 +1,30 @@
+{
+  "experiment": "e12_yolo26s_mixup30",
+  "parent": "e11b_s_mixup30_nostop",
+  "hypothesis": "YOLO26s hưởng lợi từ mixup như YOLO11s, và vượt mốc e11 (0.533)",
+  "model": "yolo26s.pt",
+  "data": "regroup",
+  "changes": "{\"model\": \"yolo26s.pt\"}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 100,
+  "train_minutes": 33.5,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.8978,
+  "val_recall": 0.7819,
+  "val_map50": 0.8629,
+  "val_map50_95": 0.5263,
+  "weights": "/tmp/brandeye/runs/e12_yolo26s_mixup30/weights/best.pt",
+  "finished_at": "2026-12-30T07:21:22",
+  "train_args": {
+    "epochs": 100,
+    "patience": 100,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "mixup": 0.3
+  }
+}

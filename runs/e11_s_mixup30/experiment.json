@@ -1,0 +1,30 @@
+{
+  "experiment": "e11_s_mixup30",
+  "parent": "e10_s_mixup",
+  "hypothesis": "Mixup mạnh hơn (0.15 -> 0.3) còn tăng mAP, hay 0.15 đã là điểm tối ưu",
+  "model": "yolo11s.pt",
+  "data": "regroup",
+  "changes": "{\"mixup\": 0.3}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 100,
+  "train_minutes": 26.1,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.888,
+  "val_recall": 0.7933,
+  "val_map50": 0.8938,
+  "val_map50_95": 0.5479,
+  "weights": "/tmp/brandeye/runs/e11_s_mixup30/weights/best.pt",
+  "finished_at": "2026-12-30T03:01:28",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "mixup": 0.3
+  }
+}

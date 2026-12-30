@@ -1,0 +1,6 @@
+# Bằng chứng: mixup 0.3 hơn 0.15 ở cả 3 seed (+0.007 / +0.009 / +0.009), nên chưa chắc đã chạm
+# đỉnh. Thử mạnh hơn nữa; chỉ đổi mixup so với mốc e11b.
+parent: e11b_s_mixup30_nostop
+hypothesis: "Mixup 0.5 còn tăng mAP, hay 0.3 đã là điểm tối ưu"
+train:
+  mixup: 0.5

@@ -1,0 +1,29 @@
+{
+  "experiment": "e04_yolo26s",
+  "parent": "e01_baseline",
+  "hypothesis": "Kiến trúc YOLO26 vs YOLO11 ở cùng cỡ s",
+  "model": "yolo26s.pt",
+  "data": "regroup",
+  "changes": "{\"model\": \"yolo26s.pt\"}",
+  "overrides": "{}",
+  "seed": 0,
+  "epochs_run": 100,
+  "train_minutes": 31.1,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.8259,
+  "val_recall": 0.7935,
+  "val_map50": 0.8458,
+  "val_map50_95": 0.5075,
+  "weights": "/tmp/brandeye/runs/e04_yolo26s/weights/best.pt",
+  "finished_at": "2026-12-29T11:57:23",
+  "train_args": {
+    "epochs": 100,
+    "patience": 30,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true
+  }
+}

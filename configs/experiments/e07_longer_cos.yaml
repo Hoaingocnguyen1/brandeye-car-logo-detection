@@ -1,6 +1,7 @@
-# Sau khi chốt kiến trúc + dữ liệu + augmentation: train lâu hơn với cosine LR.
-parent: e01_baseline  # đổi thành bản thắng sau vòng augment
-hypothesis: "Train dài hơn (200 epoch, cosine LR) khi đường mAP valid chưa bão hoà"
+# Bằng chứng: e03 (3 seed) đạt đỉnh sớm rồi đi ngang/tụt; e04_yolo26s chưa bão hoà ở ep 100.
+# Cosine LR hạ learning rate mượt về cuối để giữ đỉnh; 200 epoch + patience 50 cho đủ chỗ hội tụ.
+parent: e03_yolo11s
+hypothesis: "Train dài hơn (200 epoch, cosine LR) giữ được đỉnh thay vì tụt sau ep ~45"
 train:
   epochs: 200
   patience: 50

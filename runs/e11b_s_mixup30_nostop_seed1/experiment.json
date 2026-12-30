@@ -1,0 +1,30 @@
+{
+  "experiment": "e11b_s_mixup30_nostop_seed1",
+  "parent": "e11_s_mixup30",
+  "hypothesis": "Xác nhận e11 bằng seed 1, 2 khi không bị dừng sớm: trung bình 3 seed >= 0.533",
+  "model": "yolo11s.pt",
+  "data": "regroup",
+  "changes": "{\"patience\": 100}",
+  "overrides": "{}",
+  "seed": 1,
+  "epochs_run": 100,
+  "train_minutes": 27.9,
+  "resumed": false,
+  "cache": "disk",
+  "val_precision": 0.8287,
+  "val_recall": 0.7729,
+  "val_map50": 0.834,
+  "val_map50_95": 0.5194,
+  "weights": "/tmp/brandeye/runs/e11b_s_mixup30_nostop_seed1/weights/best.pt",
+  "finished_at": "2026-12-30T04:15:09",
+  "train_args": {
+    "epochs": 100,
+    "patience": 100,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 4,
+    "cos_lr": false,
+    "plots": true,
+    "mixup": 0.3
+  }
+}

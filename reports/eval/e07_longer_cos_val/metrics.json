@@ -1,0 +1,10 @@
+{
+  "experiment": "e07_longer_cos",
+  "split": "val",
+  "weights": "/tmp/brandeye/runs/e07_longer_cos/weights/best.pt",
+  "data": "/tmp/brandeye/data/processed/regroup/dataset.yaml",
+  "precision": 0.8613,
+  "recall": 0.7288,
+  "map50": 0.853,
+  "map50_95": 0.5041
+}

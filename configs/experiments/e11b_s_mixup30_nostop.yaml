@@ -1,0 +1,8 @@
+# Giống hệt e11 nhưng không dừng sớm (patience 100 >= epochs). Dùng cho seed 1, 2: seed 0 của e11
+# chưa từng bị dừng sớm (chạy đủ 100 epoch), nên kết quả seed 0 dùng lại được cho bộ 3 seed.
+# Bằng chứng: e10 seed 1, 2 bị patience 30 cắt ở ep 74 / 68, trước pha LR thấp; run mixup chạy
+# đủ 100 epoch đều đạt đỉnh ở ep 79–81.
+parent: e11_s_mixup30
+hypothesis: "Xác nhận e11 bằng seed 1, 2 khi không bị dừng sớm: trung bình 3 seed >= 0.533"
+train:
+  patience: 100

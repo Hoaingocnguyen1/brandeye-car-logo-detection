@@ -1,0 +1,10 @@
+{
+  "experiment": "e04_yolo26s",
+  "split": "val",
+  "weights": "/tmp/brandeye/runs/e04_yolo26s/weights/best.pt",
+  "data": "/tmp/brandeye/data/processed/regroup/dataset.yaml",
+  "precision": 0.8231,
+  "recall": 0.7917,
+  "map50": 0.8413,
+  "map50_95": 0.5089
+}
